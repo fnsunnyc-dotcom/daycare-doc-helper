@@ -592,6 +592,9 @@ async function fillOffice(F,vals){const file=FORMFILE[F.fileKey];if(!file)throw 
   if(zip.file('mimetype'))zip.file('mimetype',await zip.file('mimetype').async('string'),{compression:'STORE'})}
  const mime=st.kind==='docx'?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/hwp+zip';
  return zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:mime})}
+async function saveFile(name,blob){let dc=null;try{if(window.claude&&typeof window.claude.use==='function')dc=await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),1500))])}catch(e){}
+ if(dc){try{await dc.save({filename:name,data:blob});toast('파일을 저장했어요')}catch(e){toast('저장을 취소했거나 막혔어요. 칸별 복사로 옮겨 주세요')}return}
+ const u=URL.createObjectURL(blob);const an=document.createElement('a');an.href=u;an.download=name;document.body.appendChild(an);an.click();an.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('파일을 만들었어요. 내려받기 폴더를 확인해 주세요')}
 function xmlOut(src,out){const m=src.match(/^\s*<\?xml[^>]*\?>/);return m&&!/^\s*<\?xml/.test(out)?m[0]+out:out}
 function setDocxCell(doc,tc,text){const ps=kids(tc,'p');const p0=ps[0];const W=tc.namespaceURI;if(!p0)return;const r0=desc(p0,'r')[0];const rPr=r0?kids(r0,'rPr')[0]:null;const pPr=kids(p0,'pPr')[0];
  ps.slice(1).forEach(p=>tc.removeChild(p));[...p0.childNodes].forEach(n=>{if(n!==pPr)p0.removeChild(n)});
@@ -608,7 +611,7 @@ function resultPanel(k,F,box,text){const st=F.struct;box.innerHTML=`<div class="
   res.innerHTML=`<div class="pvh" style="margin-top:10px">✅ ${got}칸을 채웠어요${miss.length?` · 빠진 칸: ${miss.join(', ')}`:''} <span class="hint">· 칸을 누르면 그 칸 내용이 복사돼요</span></div>`+gridHTML(st,a)+(a['확인']?`<div class="tip">🔎 교사 확인할 점<br>${esc(a['확인']).replace(/\n/g,'<br>')}</div>`:'');
   res.querySelectorAll('td.ff').forEach(td=>td.onclick=()=>{const tb=st.tables[+td.dataset.ti];const c=tb.cells[+td.dataset.i];copyText(a[c.slot]||'')});
   const bar=document.createElement('div');const all=document.createElement('button');all.className='btn gray';all.textContent='칸 순서대로 전체 복사';all.onclick=()=>{const L=[];st.tables.forEach(tb=>tb.cells.filter(c=>c.slot).sort((x,y)=>x.slot-y.slot).forEach(c=>L.push('['+c.ctx+']\n'+(a[c.slot]||''))));copyText(L.join('\n\n'))};bar.appendChild(all);
-  if((st.kind==='docx'||st.kind==='hwpx')&&FORMFILE[F.fileKey]){const dl=document.createElement('button');dl.className='btn';dl.textContent='📄 채운 양식 파일 내려받기 (.'+st.kind+')';dl.onclick=async()=>{dl.disabled=true;try{const blob=await fillOffice(F,a);const u=URL.createObjectURL(blob);const an=document.createElement('a');an.href=u;an.download=(F.fileName||'양식').replace(/\.(docx|hwpx)$/i,'')+'_작성.'+st.kind;document.body.appendChild(an);an.click();an.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('파일을 만들었어요. 내려받기 폴더를 확인해 주세요')}catch(e){toast('파일을 만들지 못했어요. 칸별 복사로 옮겨 주세요')}dl.disabled=false};bar.appendChild(dl)}
+  if((st.kind==='docx'||st.kind==='hwpx')&&FORMFILE[F.fileKey]){const dl=document.createElement('button');dl.className='btn';dl.textContent='📄 채운 양식 파일 내려받기 (.'+st.kind+')';dl.onclick=async()=>{dl.disabled=true;try{const blob=await fillOffice(F,a);await saveFile((F.fileName||'양식').replace(/\.(docx|hwpx)$/i,'')+'_작성.'+st.kind,blob)}catch(e){toast('파일을 만들지 못했어요. 칸별 복사로 옮겨 주세요')}dl.disabled=false};bar.appendChild(dl)}
   res.appendChild(bar)};
  box.querySelector('.fillbtn').onclick=run;if(text){ta.value=text;run()}}
 function readPrompt(name,attached){return (attached?'첨부한 파일':'이 이미지')+'은 어린이집 「'+name+'」 빈 양식이에요. 이 양식의 표를 마크다운 표로 똑같이 옮겨 주세요.\n- 칸 제목·안내 글자는 그대로 쓰고, 내용을 적어야 하는 빈칸은 아무것도 쓰지 말고 비워 두세요.\n- 위아래나 옆으로 합쳐진 칸은 첫 자리에만 글자를 쓰고, 합쳐진 나머지 자리에는 〃 를 써 주세요.\n- 표가 여러 개면 표마다 빈 줄을 두고 따로 옮겨 주세요.\n- 표 말고 다른 설명은 쓰지 마세요.'}
