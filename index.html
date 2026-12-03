@@ -60,6 +60,7 @@ details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin
 .regbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff}.regh{font-weight:700;font-size:14.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .regimg{display:flex;gap:12px;align-items:flex-start;margin-top:8px;flex-wrap:wrap}.thumb{width:150px;height:110px;border:1px dashed #d8cfc4;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:#fbf9f6;font-size:12.5px;color:var(--sub);text-align:center;flex:0 0 auto}.thumb img{width:100%;height:100%;object-fit:contain;background:#fff}.thumb.sm{width:96px;height:72px}.regact{flex:1;min-width:180px}.filebtn{position:relative}.regimg>.hint{flex:1;min-width:180px}
 .mkg{font-size:13px;font-weight:700;color:var(--sub);margin:10px 0 6px}.kwc{margin-top:6px}.kwc .chipb{padding:4px 10px;font-size:13px;background:#fbf9f6}.ptxt{white-space:pre-wrap}
+.fgrid{border-collapse:collapse;min-width:100%;font-size:13.5px;background:#fff}.fgrid td{border:1px solid #d9cfc3;padding:6px 8px;vertical-align:top;white-space:pre-wrap;min-width:64px}.fgrid .fl{background:#f6f1ea;font-weight:700}.fgrid .fs{background:#fff7e8}.fgrid .fo{background:#f1f1f1;color:var(--sub);font-size:12.5px}.fgrid .ff{background:#eaf6ee;cursor:copy}.fgrid.click .fs,.fgrid.click .fo{cursor:pointer}.fgrid .sl{display:inline-block;font-size:12px;font-weight:700;color:var(--main);background:#fff;border:1px solid #f0c9b4;border-radius:6px;padding:0 5px}.fgrid .fv{margin-top:4px;font-size:13.5px}.ftypes{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--sub);margin-top:6px}
 .day{display:inline-block;font-size:12px;font-weight:700;background:#efe8f7;color:#6b4fa0;border-radius:7px;padding:1px 7px;margin-left:6px}
 </style></head><body>
 <div class="top"><button class="menuBtn" id="menuBtn">☰</button><div class="logo" id="logo">AI 보육문서 도우미</div><div class="prog"><span id="pt"></span><div class="bar"><i id="pb"></i></div></div></div>
@@ -241,9 +242,9 @@ const STEPS=[
   checks:['넣으면 안 되는 정보 6가지를 알아요','내가 쓰는 AI의 학습 사용 설정을 껐어요','아이 관련 대화에는 👍👎를 누르지 않기로 했어요','이니셜과 월령으로 바꿔 쓸 수 있어요']},
  {id:'s02',g:'ready',no:'02',ic:'🏫',title:'우리 반·양식 등록',sub:'연령 고르기, 우리 기관 양식 넣기',time:'15분',settings:true,
   goal:'우리 기관 양식을 이미지·PDF로 올리거나 칸 이름을 넣고, <b>그 양식대로 초안이 써지는지 이 화면에서 바로 확인</b>해요. AI가 우리 양식 칸 순서대로 써 주면, 결과를 기관 양식 파일의 같은 칸에 옮겨 붙이기만 하면 돼요. 양식이 없으면 기본 양식으로 작성돼요.',
-  table:[['순서','하는 일','어디서'],['①','기관 양식을 준비해요. <b>이미지·PDF 파일</b>이 있으면 그대로, 한글·워드 파일이면 칸 제목을 복사해요','내 컴퓨터·휴대폰'],['②','아래 「우리 기관 양식 등록」에 <b>파일을 올리거나(방법 A)</b> <b>칸 이름을 붙여넣어요(방법 B)</b>. 파일을 올리면 AI가 칸 이름을 읽어 줘요','이 화면'],['③','<b>양식 미리보기</b>를 확인하고 <b>[이 양식으로 시험 작성]</b>으로 실제 결과를 봐요','이 화면 → AI'],['④','이후 문서 단계(STEP 04~11)에서 등록한 양식이 <b>자동으로 적용</b>돼요. AI 결과를 기관 양식 파일의 <b>같은 칸에 붙여넣으면</b> 끝!','문서 단계 → 내 양식 파일']],
+  table:[['순서','하는 일','어디서'],['①','기관 양식을 준비해요. <b>이미지·PDF 파일</b>이 있으면 그대로, 한글·워드 파일이면 칸 제목을 복사해요','내 컴퓨터·휴대폰'],['②','아래 「우리 기관 양식 등록」에 <b>양식 파일을 올려요(방법 A)</b>. 한글(.hwpx)·워드(.docx)는 표를 바로 인식하고 빈칸에 번호를 붙여요. 파일이 없으면 칸 이름을 붙여넣어요(방법 B)','이 화면'],['③','<b>양식 미리보기</b>를 확인하고 <b>[이 양식으로 시험 작성]</b>으로 실제 결과를 봐요','이 화면 → AI'],['④','문서 단계(STEP 04~11)에서 등록한 양식이 <b>자동으로 적용</b>돼요. AI 답을 붙여넣으면 <b>우리 양식 칸에 맞게 채워지고</b>, 한글·워드 파일은 채운 파일을 바로 내려받아요','문서 단계']],
   options:[['① 우리 기관 양식 등록 ⭐ 이 과정의 기본','양식 이미지·PDF를 올리거나 칸 이름을 붙여넣어 한 번 등록해요. 이후 문서 단계에 자동으로 적용돼요.'],['② 매번 첨부 (저장 안 함)','앱에 아무것도 저장하지 않고, 문서를 만들 때마다 AI 창에 양식 파일을 올려요. 공용 컴퓨터를 쓸 때 좋아요.'],['③ 기본 양식','기관 양식이 없을 때. 아무것도 하지 않으면 이 방식이에요.']],
-  tabs:[{label:'A · 이미지·PDF 올리기',html:'<div class="vstep"><b class="vn">1</b><div><h3>양식 파일 준비</h3><ol class="steps"><li>기관에서 받은 양식 <b>이미지(JPG·PNG)나 PDF</b>를 준비해요. 종이 양식은 평평하게 놓고 사진을 찍어요.</li><li>한글(.hwp) 파일은 한글에서 <b>파일 → PDF로 저장하기</b>를 하거나, 화면을 캡처해요.</li><li><b>아이 이름·사진이 없는 빈 양식</b>만 써요.</li></ol></div></div><div class="vstep"><b class="vn">2</b><div><h3>올리고 칸 이름 읽기</h3><ol class="steps"><li>문서 카드에서 <b>[우리 기관 양식 등록 ⭐]</b> → <b>[🖼️ 이미지·PDF 고르기]</b>를 눌러요.</li><li>클로드 안에서 열었다면 <b>[✨ AI로 칸 이름 읽기]</b>를 누르면 방법 B 칸에 칸 이름이 자동으로 들어가요.</li><li>그 버튼이 없으면 나오는 <b>칸 이름 읽기 프롬프트</b>를 복사해, AI 창에 양식 파일과 함께 보내요. 받은 칸 이름을 방법 B 칸에 붙여넣어요.</li></ol><div class="tip">💡 PDF는 첫 쪽만 보여요. 양식이 여러 쪽이면 칸 이름을 직접 확인해 보충해요.</div></div></div>'},
+  tabs:[{label:'A · 양식 파일 올리기 ⭐',html:'<div class="vstep"><b class="vn">1</b><div><h3>어떤 파일이든 괜찮아요</h3><div class="tw"><table><tr><th>파일</th><th>앱이 하는 일</th></tr><tr><td><b>한글(.hwpx)·워드(.docx)</b> ⭐</td><td>표를 <b>바로 인식</b>해서 빈칸에 번호를 붙여요. AI 답을 채운 <b>양식 파일을 그대로 내려받을 수</b> 있어요.</td></tr><tr><td>이미지·PDF</td><td>AI가 양식을 표로 옮겨 주면, 같은 방법으로 빈칸에 번호를 붙여요. (결과는 칸별 복사)</td></tr><tr><td>한글(.hwp)</td><td>바로 읽을 수 없어요. 한글에서 <b>파일 → 다른 이름으로 저장 → 파일 형식 HWPX</b>로 저장해서 올려요. (버전에 따라 메뉴 이름이 조금 다를 수 있어요)</td></tr></table></div><div class="warn">⚠️ <b>빈 양식</b>만 올려요. 아이 이름·기관 연락처가 적혀 있으면 지우고 저장해요.</div></div></div><div class="vstep"><b class="vn">2</b><div><h3>인식한 양식 확인하기</h3><ol class="steps"><li>문서 카드에서 <b>[우리 기관 양식 등록 ⭐] → [📂 양식 파일 고르기]</b>를 눌러요.</li><li>미리보기 표에서 <b>✏️번호</b> 칸은 AI가 채우고, <b>👤 직접</b> 칸(반·날짜·담임·결재 등)은 선생님이 직접 써요.</li><li>잘못 나뉜 칸은 <b>눌러서 ✏️↔👤를 바꿔요.</b></li></ol></div></div><div class="vstep"><b class="vn">3</b><div><h3>작성하고 양식에 채우기</h3><ol class="steps"><li>문서 단계에서 프롬프트를 복사해 AI에 보내면, AI가 <b>[1], [2] … 번호별로</b> 답해요.</li><li>그 답을 <b>📥 AI 답을 우리 양식에 채우기</b> 칸에 붙여넣고 [양식에 채우기]를 눌러요.</li><li>우리 양식 모양 그대로 채워진 표가 나와요. <b>칸을 누르면 그 칸 내용이 복사</b>되고, 한글·워드 파일은 <b>[📄 채운 양식 파일 내려받기]</b>로 바로 받을 수 있어요.</li></ol></div></div>'},
    {label:'B · 칸 이름 붙여넣기',html:'<div class="vstep"><b class="vn">1</b><div><h3>칸 제목 복사</h3><ol class="steps"><li>한글·워드 양식을 열고 <b>내용을 쓰는 칸의 제목</b>만 마우스로 선택해 <b>Ctrl+C</b>를 눌러요.</li><li>잘 복사되지 않으면 보면서 <b>한 줄에 하나씩 직접 적어도</b> 돼요.</li></ol></div></div><div class="vstep"><b class="vn">2</b><div><h3>붙여넣기</h3><ol class="steps"><li>문서 카드에서 <b>[우리 기관 양식 등록 ⭐]</b>을 누르고 방법 B 칸에 <b>Ctrl+V</b>로 붙여넣어요.</li><li>바로 저장되고 <span class="badge">등록됨 · ○칸</span> 표시와 양식 미리보기가 나와요.</li></ol></div></div>'},
    {label:'매번 첨부',html:'<div class="vstep"><b class="vn">1</b><div><h3>앱에 저장하지 않고 쓰기</h3><ol class="steps"><li>문서 카드에서 <b>[매번 첨부 (저장 안 함)]</b>을 골라요.</li><li>문서 단계에서 프롬프트를 복사한 뒤, AI 입력 칸 옆 <b>+</b> 또는 <b>클립(📎)</b>으로 빈 양식 파일을 올리고 붙여넣어 보내요.</li></ol><div class="tip">💡 등록 방식(①)에서도 양식 이미지를 저장해 두면, 바로 작성하기는 그 이미지를 함께 보내 칸 모양까지 맞춰요.</div></div></div>'}],
   steps:['<b>우리 반 연령</b>을 골라요. (혼합반도 있어요)','반 이름과 영유아 수를 적어요. (선택)','<b>우리 기관 양식 등록</b>에서 양식이 있는 문서만 [우리 기관 양식 등록 ⭐]을 골라 파일을 올리거나 칸 이름을 붙여넣어요. 없는 문서는 그대로 두면 기본 양식이에요.','칸 이름을 넣으면 나오는 <b>양식 미리보기</b>를 보고, <b>[이 양식으로 시험 작성]</b>으로 실제 결과를 확인해요.','결과가 칸 순서대로 나오면 등록 끝! 이후 문서 단계에서 자동으로 적용돼요.'],
@@ -331,7 +332,8 @@ const FAQ=[
  ['[✨ 바로 작성하기] 버튼이 안 보여요.','클로드 안에서 이 앱을 열었을 때만 보여요. 버튼이 없으면 [프롬프트 만들기] → 복사 → AI에 붙여넣기로 하면 돼요. 결과는 같아요.'],
  ['ChatGPT와 Gemini에서도 되나요?','네. 프롬프트 복사 방식은 클로드·ChatGPT·Gemini 어디에서나 쓸 수 있어요. 무료 계정도 돼요(무료 사용량은 서비스마다 달라요).'],
  ['우리 기관 양식은 어디에 저장되나요?','지금 쓰는 브라우저에만 저장돼요. 다른 컴퓨터나 휴대폰에서는 다시 붙여넣어야 해요. 아이에 대한 메모는 저장하지 않아요.'],
- ['한글(.hwp) 양식을 AI가 못 읽어요.','PDF로 저장해서 첨부하거나, 칸 제목만 복사해 "우리 기관 양식"에 붙여넣는 방법을 써요.'],
+ ['한글(.hwp) 양식은 어떻게 올려요?','한글에서 [파일 → 다른 이름으로 저장]을 누르고 파일 형식을 HWPX로 골라 저장한 뒤 올려요. 그러면 앱이 표를 바로 인식하고, 채운 양식 파일도 내려받을 수 있어요. 어려우면 PDF로 저장해서 올려도 돼요.'],
+ ['채운 양식 파일이 내려받아지지 않아요.','클로드 안에서 연 앱은 내려받기가 막혀 있을 수 있어요. 수업용 링크(daycare-doc-helper.vercel.app)에서 열거나, 채워진 표의 칸을 눌러 복사해서 옮겨 주세요.'],
  ['예전 6개 영역(기본생활 포함)으로 써도 되나요?','2025년 3월부터 2024 개정 표준보육과정이 시행되어 5개 영역(신체운동·건강, 의사소통, 사회관계, 예술경험, 자연탐구)을 써요. 기본생활은 신체운동·건강 영역에 포함됐어요.'],
  ['AI 결과를 그대로 제출해도 되나요?','아니요. 꼭 읽고 사실과 다른 부분, 우리 반과 맞지 않는 표현을 고쳐서 써요. STEP 12 점검표를 활용해 보세요.'],
  ['혼합반은 어떻게 하나요?','STEP 02에서 "영아 혼합반" 또는 "유아 혼합반"을 고르면 돼요. 관찰 기록처럼 한 아이 문서는 그 아이의 월령을 적어요.'],
@@ -379,8 +381,9 @@ function buildPrompt(id,vals,o){const D=DOCS[id]||EXTRA[id],a=o.age,c=state.cfg;
  let any=false;D.fields.forEach(f=>{const v=(vals[f.k]||'').trim();if(v){any=true;L.push('- '+f.l.replace(/\?$/,'')+': '+v)}});
  if(!any)L.push('- (아직 적은 내용이 없어요)');
  L.push('','■ 양식');
- if(o.mode==='inst'&&(o.formText||'').trim()){L.push('우리 기관 양식이에요. 칸 이름과 순서를 바꾸지 말고 그대로 채워 주세요. 양식에 없는 칸은 만들지 마세요.','---',o.formText.trim(),'---');if(o.hasImg)L.push('함께 보낸 양식 이미지도 참고해서 칸 모양(요일별·영역별로 나뉜 칸 등)을 맞춰 주세요.');else if(o.imgSaved&&!o.inApp)L.push('양식 파일을 함께 첨부했다면, 그 칸 모양도 참고해 주세요.')}
- else if(o.mode==='file'){L.push('함께 첨부한 우리 기관 양식(파일 또는 사진)의 칸 이름과 순서를 그대로 따라 채워 주세요. 양식에 없는 칸은 만들지 마세요.','첨부 파일을 읽을 수 없으면 작성하지 말고 먼저 알려 주세요.')}
+ if(o.mode==='inst'&&o.struct&&o.struct.n){L.push(structPrompt(o.struct))}
+ else if(o.mode==='inst'&&(o.formText||'').trim()){L.push('우리 기관 양식이에요. 칸 이름과 순서를 바꾸지 말고 그대로 채워 주세요. 양식에 없는 칸은 만들지 마세요.','---',o.formText.trim(),'---');if(o.hasImg)L.push('함께 보낸 양식 이미지도 참고해서 칸 모양(요일별·영역별로 나뉜 칸 등)을 맞춰 주세요.');else if(o.imgSaved&&!o.inApp)L.push('양식 파일을 함께 첨부했다면, 그 칸 모양도 참고해 주세요.')}
+ else if(o.mode==='file'){L.push('함께 첨부한 우리 기관 양식(파일 또는 사진)을 먼저 꼼꼼히 살펴 주세요. 표의 칸 제목과 위치(줄·칸)를 그대로 지키고, 내용을 적어야 하는 빈칸만 채워 주세요. 양식에 없는 칸은 만들지 마세요.','첨부 파일을 읽을 수 없으면 작성하지 말고 먼저 알려 주세요.')}
  else{L.push('아래 순서와 칸 이름으로 작성해 주세요.');D.form.forEach(x=>L.push(x))}
  L.push('','■ 꼭 지킬 규칙');let n=1;
  L.push((n++)+'. 교사가 적지 않은 행동·말·사실은 지어내지 마세요. 내용이 부족한 칸은 [교사 확인 필요]라고 표시해요.');
@@ -389,9 +392,11 @@ function buildPrompt(id,vals,o){const D=DOCS[id]||EXTRA[id],a=o.age,c=state.cfg;
  L.push((n++)+'. 문체: '+STYLES[o.style]);
  (D.rules||[]).forEach(r=>L.push((n++)+'. '+r));
  L.push('','■ 결과 형식');
+ if(o.mode==='inst'&&o.struct&&o.struct.n&&!D.plain){L.push(structFormat(o.struct));return L.join('\n')}
  if(D.plain){L.push('- 표나 칸 이름 없이, 위 순서대로 이어지는 글로 써 주세요. 그대로 복사해서 보낼 수 있게 해 주세요.'+(D.plain===2?' 맨 위에 제목 한 줄을 넣어 주세요.':''))}
  else if(o.inApp){L.push('- 표 대신, 양식의 칸 이름을 【 】로 감싼 소제목으로 쓰고 그 아래에 내용을 써 주세요.')}
  else if(o.mode==='inst'){L.push('- 「칸 이름 | 내용」 두 열짜리 표로, 우리 기관 양식 칸 순서 그대로 정리해 주세요. 교사가 칸마다 복사해서 기관 양식 파일에 붙여넣을 거예요.')}
+ else if(o.mode==='file'){L.push('- 첨부한 양식과 똑같은 모양(같은 줄·칸, 합쳐진 칸 포함)의 표로, 빈칸에 내용을 채워 보여 주세요. 칸 제목 글자는 바꾸지 마세요.')}
  else{L.push('- 양식의 칸 순서대로 표로 정리해 주세요. (표가 어려우면 칸 이름을 소제목으로)')}
  L.push('- 마지막에 「교사가 꼭 확인할 점」을 3가지 이하로 따로 적어 주세요.');
  return L.join('\n')}
@@ -431,6 +436,7 @@ function genCard(id){const D=DOCS[id];if(!genVals[id])genVals[id]={};const V=gen
  function drawForm(){md.querySelectorAll('.chipb').forEach(x=>x.classList.toggle('on',x.dataset.m===F.mode));
   const iw=q('imgwrap');iw.style.display=F.mode==='file'?'block':'none';
   if(F.mode==='basic'){fa.innerHTML='<div class="formlist">'+D.form.map(x=>`<div>${esc(x)}</div>`).join('')+'</div><div class="hint" style="font-size:13px;color:var(--sub)">기관 양식이 있으면 <a href="#s02">STEP 02 우리 반·양식 등록</a>에서 한 번 등록해 두세요. 그러면 여기서 자동으로 선택돼요.</div>'}
+  else if(F.mode==='inst'&&F.struct){fa.innerHTML=formPreviewF(F)+`<div class="hint" style="font-size:13px;color:var(--sub)">표 ${F.struct.tables.length}개 · AI가 채울 빈칸 ${F.struct.n}개${F.fileName?' · '+esc(F.fileName):''} · 바꾸려면 <a href="#s02">STEP 02</a>에서 다시 올려요</div>`}
   else if(F.mode==='inst'){fa.innerHTML=`<div class="fld"><label>우리 기관 양식 칸 이름 <span data-r="cnt"></span></label><textarea placeholder="STEP 02에서 등록한 칸 이름이 여기에 보여요.\n아직 없다면 여기에 바로 붙여넣어도 돼요."></textarea><div class="hint">여기서 고쳐도 STEP 02 등록 내용이 같이 바뀌어요 · 이 칸 순서대로 AI가 채워요</div></div>`;const t=fa.querySelector('textarea'),cn=fa.querySelector('[data-r=cnt]');const up=()=>{const n=lineCount(F.text);cn.innerHTML=n?`<span class="badge">${n}칸 적용 중</span>`:'<span class="badge b">비어 있어요</span>'};const pv=document.createElement('div');fa.appendChild(pv);const im=document.createElement('div');fa.appendChild(im);imgReady.then(()=>{if(FORMIMG[id]){const u=URL.createObjectURL(FORMIMG[id]);im.innerHTML=`<div class="regimg" style="margin-top:8px"><div class="thumb sm"><img src="${u}" alt="등록한 양식"></div><div class="hint">등록한 양식 이미지가 있어요. 바로 작성하기에서는 함께 보내 칸 모양까지 맞추고, 복사 방식에서는 AI 창에 양식 파일을 함께 올리면 더 정확해요(선택).</div></div>`}});const up2=()=>{up();pv.innerHTML=formPreview(F.text)};t.value=F.text||'';up2();t.oninput=()=>{F.text=t.value;save();up2()}}
   else{fa.innerHTML='<div class="tip">📎 프롬프트를 복사한 뒤, AI 입력 칸 옆의 <b>+</b> 또는 <b>클립</b> 버튼으로 <b>빈 양식</b> 파일(PDF·워드·사진)을 함께 올려서 보내요. 한글(.hwp)은 못 읽는 AI도 있어요.</div>'}}
  MODES.forEach(([m,n])=>{const b=document.createElement('button');b.className='chipb';b.dataset.m=m;b.textContent=n;b.onclick=()=>{F.mode=m;save();drawForm()};md.appendChild(b)});
@@ -450,18 +456,18 @@ function genCard(id){const D=DOCS[id];if(!genVals[id])genVals[id]={};const V=gen
  function pwShow(){const m=privacyCheck(id,V);q('pw').innerHTML=m.length?'<div class="pwarn">🔒 '+m.map(esc).join('<br>🔒 ')+'</div>':''}
  let exi=0;q('fill').onclick=()=>{const e=D.ex[exi%D.ex.length];exi++;Object.keys(V).forEach(k=>delete V[k]);Object.assign(V,e[1]);drawFields();pwShow();toast(e[0]+' 예시를 채웠어요')};
  q('clear').onclick=()=>{Object.keys(V).forEach(k=>delete V[k]);drawFields();pwShow();q('out').innerHTML=''};
- const useImg=()=>F.mode==='inst'&&FORMIMG[id]&&SAMPLE_IMG;const opts=inApp=>({age:state.cfg.age,mode:F.mode,formText:F.text,style:state.style[id],inApp,imgSaved:F.mode==='inst'&&!!FORMIMG[id],hasImg:inApp&&!!useImg()});
+ const useImg=()=>F.mode==='inst'&&!F.struct&&FORMIMG[id]&&SAMPLE_IMG;const opts=inApp=>({age:state.cfg.age,mode:F.mode,formText:F.text,struct:F.struct,style:state.style[id],inApp,imgSaved:F.mode==='inst'&&!!FORMIMG[id],hasImg:inApp&&!!useImg()});
  function ready(){if(!D.fields.some(f=>f.t!=='select'&&(V[f.k]||'').trim())){toast('메모를 한 칸 이상 적어 주세요');return false}
-  if(F.mode==='inst'&&!(F.text||'').trim()){toast('우리 기관 양식 칸 이름이 비어 있어요. 붙여넣거나 기본 양식을 골라 주세요');return false}
+  if(F.mode==='inst'&&!F.struct&&!(F.text||'').trim()){toast('우리 기관 양식 칸 이름이 비어 있어요. 붙여넣거나 기본 양식을 골라 주세요');return false}
   const m=privacyCheck(id,V);if(m.length){pwShow();toast('🔒 개인정보를 먼저 고쳐 주세요');return false}return true}
- q('mk').onclick=()=>{if(!ready())return;const p=buildPrompt(id,V,opts(false));const o=q('out');o.innerHTML='';o.appendChild(pbox('완성된 프롬프트 · 복사해서 AI에 붙여넣어요',p));o.insertAdjacentHTML('beforeend',AI_BTNS+(F.mode==='file'?'<div class="tip">📎 AI 창에 빈 양식 파일도 함께 첨부하는 것, 잊지 마세요!</div>':''));o.scrollIntoView({behavior:'smooth',block:'nearest'})};
+ q('mk').onclick=()=>{if(!ready())return;const p=buildPrompt(id,V,opts(false));const o=q('out');o.innerHTML='';o.appendChild(pbox('완성된 프롬프트 · 복사해서 AI에 붙여넣어요',p));o.insertAdjacentHTML('beforeend',AI_BTNS+(F.mode==='file'?'<div class="tip">📎 AI 창에 빈 양식 파일도 함께 첨부하는 것, 잊지 마세요!</div>':''));if(F.mode==='inst'&&F.struct){o.insertAdjacentHTML('beforeend','<div class="tip">💡 AI가 [1], [2] … 번호로 답하면, 그 답을 아래 칸에 붙여넣어요. 우리 양식 칸에 맞게 채워 보여 드려요.</div>');const rp=document.createElement('div');o.appendChild(rp);resultPanel(id,F,rp)}o.scrollIntoView({behavior:'smooth',block:'nearest'})};
  let busy=false;q('run').onclick=async()=>{if(busy||!SAMPLE||!ready())return;
   const imgIn=q('img');const files=imgIn&&imgIn.files?[...imgIn.files]:[];
   if(F.mode==='file'&&!files.length){toast('양식 사진을 골라 주세요. 파일이면 프롬프트 복사 방식을 써요');return}
   busy=true;const o=q('out');o.innerHTML='<div class="result"><span class="pl">AI 초안 · 꼭 읽고 고쳐 주세요</span><button class="cp">복사</button><div class="rt">작성하는 중이에요… (30초~1분 걸릴 수 있어요)</div></div>';
   const rt=o.querySelector('.rt');o.querySelector('.cp').onclick=()=>copyText(rt.textContent);
   const so={cache:false,onText:({text})=>{rt.textContent=text}};if(F.mode==='file'&&files.length&&SAMPLE_IMG)so.images=files;else if(useImg())so.images=[FORMIMG[id]];
-  try{const r=await SAMPLE(buildPrompt(id,V,opts(true)),so);rt.textContent=r.text+(r.truncated?'\n\n(글이 길어 중간에 끊겼어요. 프롬프트 복사 방식으로 다시 해 보세요.)':'')}
+  try{const r=await SAMPLE(buildPrompt(id,V,opts(true)),so);rt.textContent=r.text+(r.truncated?'\n\n(글이 길어 중간에 끊겼어요. 프롬프트 복사 방식으로 다시 해 보세요.)':'');if(F.mode==='inst'&&F.struct){const rp=document.createElement('div');o.appendChild(rp);resultPanel(id,F,rp,r.text)}}
   catch(e){const code=e&&e.code;if(code==='not_granted'){c.querySelectorAll('.inapp').forEach(b=>b.classList.add('hide'));rt.textContent='바로 작성하기를 쓸 수 없어요. [프롬프트 만들기] → 복사 방식으로 해 주세요.'}
    else if(code==='rate_limited')rt.textContent='지금 사용량이 많아요. 1~2분 뒤에 다시 눌러 주세요. 급하면 프롬프트 복사 방식을 써요.';
    else rt.textContent=(e&&e.text?e.text+'\n\n':'')+'작성 중 문제가 생겼어요. [프롬프트 만들기] → 복사 방식으로 해 주세요.'}
@@ -471,7 +477,7 @@ function genCard(id){const D=DOCS[id];if(!genVals[id])genVals[id]={};const V=gen
 /* ---- 우리 반·양식 등록 카드 ---- */
 
 const lineCount=t=>(t||'').split('\n').map(x=>x.trim()).filter(Boolean).length;
-function formBadge(k){const f=state.forms[k]||{};if(f.mode==='inst'&&lineCount(f.text))return `<span class="badge">등록됨 · ${lineCount(f.text)}칸${FORMIMG[k]?' · 🖼️':''}</span>`;if(f.mode==='inst')return '<span class="badge b">칸 이름을 넣어 주세요</span>';if(f.mode==='file')return '<span class="badge" style="background:#e8eef8;color:#3b6fb6">매번 첨부</span>';return '<span class="badge b">기본 양식</span>'}
+function formBadge(k){const f=state.forms[k]||{};if(f.mode==='inst'&&f.struct)return `<span class="badge">표 인식 · 빈칸 ${f.struct.n}개</span>`;if(f.mode==='inst'&&lineCount(f.text))return `<span class="badge">등록됨 · ${lineCount(f.text)}칸${FORMIMG[k]?' · 🖼️':''}</span>`;if(f.mode==='inst')return '<span class="badge b">칸 이름을 넣어 주세요</span>';if(f.mode==='file')return '<span class="badge" style="background:#e8eef8;color:#3b6fb6">매번 첨부</span>';return '<span class="badge b">기본 양식</span>'}
 /* ---- 프롬프트 메이커 ---- */
 function makerCard(){const c=card('');c.classList.add('gen');if(!state.mk)state.mk='notice';
  c.innerHTML=`<span class="lbl pr">🪄 프롬프트 메이커</span><p style="margin:0 0 4px;color:var(--sub);font-size:14.5px">상황을 고르고 키워드만 넣으면, 아래 프롬프트가 바로바로 완성돼요.</p>
@@ -486,11 +492,11 @@ function makerCard(){const c=card('');c.classList.add('gen');if(!state.mk)state.
  const pre=document.createElement('div');pre.className='pbox';pre.innerHTML='<span class="pl">복사해서 AI에 붙여넣어요</span><button class="cp">복사</button><div class="ptxt"></div>';const ptxt=pre.querySelector('.ptxt');
  pre.querySelector('.cp').onclick=()=>{const k=state.mk,V=genVals[k]||{};const m=privacyCheck(k,V);if(m.length){toast('🔒 개인정보를 먼저 고쳐 주세요');return}copyText(ptxt.textContent)};
  out.appendChild(pre);out.insertAdjacentHTML('beforeend',AI_BTNS);
- const runB=document.createElement('button');runB.className='btn dark inapp'+(SAMPLE?'':' hide');runB.textContent='✨ 바로 작성하기';out.appendChild(runB);const res=document.createElement('div');out.appendChild(res);
+ const mkRp=document.createElement('div');out.appendChild(mkRp);const runB=document.createElement('button');runB.className='btn dark inapp'+(SAMPLE?'':' hide');runB.textContent='✨ 바로 작성하기';out.appendChild(runB);const res=document.createElement('div');out.appendChild(res);
  const D=()=>DOCS[state.mk]||EXTRA[state.mk];
  const F=()=>{const k=state.mk;if(DOCS[k]){const f=state.forms[k]||{mode:'basic'};return f}return {mode:'basic'}};
- const optsOf=inApp=>{const k=state.mk,f=F();const mode=f.mode==='inst'&&lineCount(f.text)?'inst':(f.mode==='file'?'file':'basic');return {age:state.cfg.age,mode,formText:f.text,style:state.style[k]!==undefined?state.style[k]:D().style,inApp,imgSaved:mode==='inst'&&!!FORMIMG[k],hasImg:inApp&&mode==='inst'&&!!FORMIMG[k]&&SAMPLE_IMG}};
- function render(){const k=state.mk,V=genVals[k]||(genVals[k]={});ptxt.textContent=buildPrompt(k,V,optsOf(false));const m=privacyCheck(k,V);q('pw').innerHTML=m.length?'<div class="pwarn">🔒 '+m.map(esc).join('<br>🔒 ')+'</div>':''}
+ const optsOf=inApp=>{const k=state.mk,f=F();const mode=f.mode==='inst'&&(f.struct||lineCount(f.text))?'inst':(f.mode==='file'?'file':'basic');return {age:state.cfg.age,mode,formText:f.text,struct:mode==='inst'?f.struct:null,style:state.style[k]!==undefined?state.style[k]:D().style,inApp,imgSaved:mode==='inst'&&!!FORMIMG[k],hasImg:inApp&&mode==='inst'&&!f.struct&&!!FORMIMG[k]&&SAMPLE_IMG}};
+ function render(){const k=state.mk,V=genVals[k]||(genVals[k]={});ptxt.textContent=buildPrompt(k,V,optsOf(false));const f0=F();if(DOCS[k]&&f0.struct&&f0.mode==='inst'){if(mkRp.dataset.k!==k){mkRp.dataset.k=k;resultPanel(k,f0,mkRp)}}else{mkRp.innerHTML='';mkRp.dataset.k=''}const m=privacyCheck(k,V);q('pw').innerHTML=m.length?'<div class="pwarn">🔒 '+m.map(esc).join('<br>🔒 ')+'</div>':''}
  function draw(){const k=state.mk,d=D(),V=genVals[k]||(genVals[k]={});
   sit.querySelectorAll('.chipb').forEach(x=>x.classList.toggle('on',x.dataset.k===k));ag.querySelectorAll('.chipb').forEach(x=>x.classList.toggle('on',x.dataset.a===state.cfg.age));
   if(state.style[k]===undefined)state.style[k]=d.style;sl.value=state.style[k];sl.onchange=()=>{state.style[k]=+sl.value;save();render()};
@@ -506,7 +512,7 @@ function makerCard(){const c=card('');c.classList.add('gen');if(!state.mk)state.
  runB.onclick=async()=>{if(runB.disabled||!SAMPLE)return;const k=state.mk,V=genVals[k]||{};if(!D().fields.some(f=>f.t!=='select'&&(V[f.k]||'').trim())){toast('키워드를 한 칸 이상 넣어 주세요');return}if(privacyCheck(k,V).length){toast('🔒 개인정보를 먼저 고쳐 주세요');return}
   runB.disabled=true;res.innerHTML='<div class="result"><span class="pl">AI 초안 · 꼭 읽고 고쳐 주세요</span><button class="cp">복사</button><div class="rt">작성하는 중이에요…</div></div>';const rt=res.querySelector('.rt');res.querySelector('.cp').onclick=()=>copyText(rt.textContent);
   const o=optsOf(true),so={cache:false,onText:({text})=>{rt.textContent=text}};if(o.hasImg)so.images=[FORMIMG[k]];
-  try{const r=await SAMPLE(buildPrompt(k,V,o),so);rt.textContent=r.text}catch(e){rt.textContent=e&&e.code==='rate_limited'?'사용량이 많아요. 잠시 뒤 다시 눌러 주세요.':'바로 작성을 쓸 수 없어요. 위 프롬프트를 복사해서 AI에 붙여넣어 주세요.';if(e&&e.code==='not_granted')runB.remove()}
+  try{const r=await SAMPLE(buildPrompt(k,V,o),so);rt.textContent=r.text;const f0=F();if(DOCS[k]&&f0.struct&&f0.mode==='inst')resultPanel(k,f0,mkRp,r.text)}catch(e){rt.textContent=e&&e.code==='rate_limited'?'사용량이 많아요. 잠시 뒤 다시 눌러 주세요.':'바로 작성을 쓸 수 없어요. 위 프롬프트를 복사해서 AI에 붙여넣어 주세요.';if(e&&e.code==='not_granted')runB.remove()}
   runB.disabled=false};
  imgReady.then(draw);draw();return c}
 /* ---- 양식 이미지 저장 (이 브라우저에만) ---- */
@@ -515,52 +521,148 @@ const IDB={db:null,open(){if(this.db)return Promise.resolve(this.db);return new 
  async all(){try{const d=await this.open();return await new Promise(r=>{const out={};const q=d.transaction('img').objectStore('img').openCursor();q.onsuccess=()=>{const c=q.result;if(c){out[c.key]=c.value;c.continue()}else r(out)};q.onerror=()=>r(out)})}catch(e){return {}}},
  async set(k,v){try{const d=await this.open();await new Promise(r=>{const t=d.transaction('img','readwrite');t.objectStore('img').put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}},
  async del(k){try{const d=await this.open();await new Promise(r=>{const t=d.transaction('img','readwrite');t.objectStore('img').delete(k);t.oncomplete=r;t.onerror=r})}catch(e){}}};
-const imgReady=IDB.all().then(o=>{Object.assign(FORMIMG,o)}).catch(()=>{});
+const imgReady=IDB.all().then(o=>{Object.keys(o).forEach(key=>{if(key.indexOf('file:')===0)FORMFILE[key]=o[key];else FORMIMG[key]=o[key]})}).catch(()=>{});
 function canvasBlob(cv){return new Promise(r=>cv.toBlob(b=>r(b),'image/jpeg',0.85))}
 async function imageFileToBlob(file){const url=URL.createObjectURL(file);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});const s=Math.min(1,1600/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);return await canvasBlob(cv)}finally{URL.revokeObjectURL(url)}}
 let pdfLib=null;
 function loadPdfJs(){if(pdfLib)return pdfLib;pdfLib=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{try{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res(window.pdfjsLib)}catch(e){rej(e)}};s.onerror=()=>{pdfLib=null;rej(new Error('pdf'))};document.head.appendChild(s)});return pdfLib}
 async function pdfFileToBlob(file){const lib=await loadPdfJs();const doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;const pg=await doc.getPage(1);const v0=pg.getViewport({scale:1});const sc=Math.min(2.5,1600/Math.max(v0.width,v0.height));const vp=pg.getViewport({scale:sc});const cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);await pg.render({canvasContext:x,viewport:vp}).promise;return {blob:await canvasBlob(cv),pages:doc.numPages}}
-function readPrompt(name,attached){return (attached?'첨부한 파일':'이 이미지')+'은 어린이집 「'+name+'」 빈 양식이에요.\n내용을 적는 칸의 제목만 골라, 위에서 아래·왼쪽에서 오른쪽 순서로 한 줄에 하나씩 써 주세요.\n- 반 이름·날짜·작성자·결재·서명 칸은 빼 주세요.\n- 가로세로로 나뉜 표라면 「줄 제목 - 칸 제목」처럼 써 주세요. (예: 월요일 - 실내놀이)\n- 번호, 설명, 인사말 없이 칸 제목만 써 주세요.'}
+/* ---- 양식 인식 엔진: 한글(.hwpx)·워드(.docx) 표를 읽고, 빈칸에 번호를 붙이고, 채워서 돌려줘요 ---- */
+const FORMFILE={};
+let jszipP=null;
+function loadJSZip(){if(window.JSZip)return Promise.resolve(window.JSZip);if(jszipP)return jszipP;jszipP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=()=>{jszipP=null;rej(new Error('zip'))};document.head.appendChild(s)});return jszipP}
+const lname=n=>n.localName||String(n.nodeName).split(':').pop();
+const kids=(el,name)=>el?[...el.childNodes].filter(n=>n.nodeType===1&&lname(n)===name):[];
+const desc=(el,name)=>el?[...el.getElementsByTagNameNS('*',name)]:[];
+const attr=(el,name)=>{if(!el)return null;const a=[...el.attributes].find(x=>x.localName===name);return a?a.value:null};
+const inTbl=el=>{let p=el.parentNode;while(p&&p.nodeType===1){if(lname(p)==='tbl')return true;p=p.parentNode}return false};
+const META=/결재|원\s*장|원감|담\s*임|작성자|확인자|서\s*명|날\s*짜|일\s*자|년\s*월\s*일|반\s*명|기관명|어린이집명|관찰자|면담자|교사명|성\s*명|이\s*름|생년월일|^반$|^월$|^주$|^일$/;
+function cellPText(tc,ns){return desc(tc,'p').filter(p=>!inTbl2(p,tc)).map(p=>desc(p,'t').map(t=>t.textContent).join('')).join('\n').replace(/\u00a0/g,' ').trim()}
+function inTbl2(p,tc){let x=p.parentNode;while(x&&x!==tc){if(lname(x)==='tbl')return true;x=x.parentNode}return false}
+function topTables(doc){return desc(doc,'tbl').filter(t=>!inTbl(t))}
+function parseDocxDoc(doc){const tables=[];topTables(doc).forEach(tbl=>{const cells=[],grid=[];
+  kids(tbl,'tr').forEach((tr,ri)=>{grid[ri]=grid[ri]||[];let ci=0;
+   kids(tr,'tc').forEach(tc=>{while(grid[ri][ci])ci++;const pr=kids(tc,'tcPr')[0];const cs=+(attr(kids(pr,'gridSpan')[0],'val')||1)||1;const vm=kids(pr,'vMerge')[0];const vmv=vm?(attr(vm,'val')||'continue'):null;
+    if(vmv==='continue'){const above=grid[ri-1]&&grid[ri-1][ci];if(above){above.rs=ri-above.r+1;for(let k=0;k<cs;k++)grid[ri][ci+k]=above;ci+=cs;return}}
+    const cell={i:cells.length,r:ri,c:ci,rs:1,cs,t:cellPText(tc)};cells.push(cell);for(let k=0;k<cs;k++)grid[ri][ci+k]=cell;ci+=cs})});
+  finishTable(tables,cells)});return tables}
+function parseHwpxDoc(doc,src){const tables=[];topTables(doc).forEach((tbl,ti)=>{const cells=[];
+  desc(tbl,'tc').filter(tc=>{let x=tc.parentNode;while(x&&lname(x)!=='tbl')x=x.parentNode;return x===tbl}).forEach(tc=>{const ad=kids(tc,'cellAddr')[0],sp=kids(tc,'cellSpan')[0];
+   cells.push({i:cells.length,r:+(attr(ad,'rowAddr')||0),c:+(attr(ad,'colAddr')||0),rs:+(attr(sp,'rowSpan')||1)||1,cs:+(attr(sp,'colSpan')||1)||1,t:cellPText(tc)})});
+  finishTable(tables,cells,src,ti)});return tables}
+function finishTable(tables,cells,src,ti){if(!cells.length)return;let nr=0,nc=0;cells.forEach(c=>{nr=Math.max(nr,c.r+c.rs);nc=Math.max(nc,c.c+c.cs)});tables.push({nr,nc,cells,src:src||'',ti:ti||0})}
+async function parseOffice(file){const JSZip=await loadJSZip();const zip=await JSZip.loadAsync(await file.arrayBuffer());const P=new DOMParser();
+ if(zip.file('word/document.xml')){const doc=P.parseFromString(await zip.file('word/document.xml').async('string'),'application/xml');return {kind:'docx',tables:parseDocxDoc(doc)}}
+ const secs=Object.keys(zip.files).filter(n=>/^Contents\/section\d+\.xml$/i.test(n)).sort((a,b)=>(+a.match(/\d+/)[0])-(+b.match(/\d+/)[0]));
+ if(secs.length){let tables=[];for(const s of secs){const doc=P.parseFromString(await zip.file(s).async('string'),'application/xml');tables=tables.concat(parseHwpxDoc(doc,s))}return {kind:'hwpx',tables}}
+ throw new Error('unknown')}
+/* 마크다운 표(AI가 옮겨 준 표) → 같은 구조 */
+function parseMdTables(text){const tables=[];let rows=[];const flush=()=>{if(rows.length){const cells=[];const nc=Math.max(...rows.map(r=>r.length));rows.forEach((r,ri)=>{for(let ci=0;ci<nc;ci++){const v=(r[ci]||'').trim();if(v==='〃'||v==='"'){const left=cells.find(c=>c.r===ri&&c.c+c.cs===ci);if(left){left.cs++;continue}const up=cells.find(c=>c.c===ci&&c.r+c.rs===ri);if(up){up.rs++;continue}}cells.push({i:cells.length,r:ri,c:ci,rs:1,cs:1,t:v.replace(/^\(?빈\s*칸\)?$|^\[\s*\]$/,'').replace(/<br\s*\/?>/gi,'\n')})}});finishTable(tables,cells)}rows=[]};
+ String(text||'').split('\n').forEach(line=>{const l=line.trim();if(/^\|.*\|$/.test(l)){if(/^\|[\s:\-|]+\|$/.test(l))return;rows.push(l.slice(1,-1).split('|'))}else flush()});flush();return tables}
+/* 빈칸 번호 붙이기 */
+const isBlank=t=>!String(t||'').replace(/[\s\-·_:()（）\[\]□☐○]/g,'');
+function cellAt(tb,r,c){return tb.cells.find(x=>r>=x.r&&r<x.r+x.rs&&c>=x.c&&c<x.c+x.cs)}
+function ctxOf(tb,cell){let left='',top='';for(let c=cell.c-1;c>=0;c--){const x=cellAt(tb,cell.r,c);if(x&&!isBlank(x.t)){left=x.t;break}}for(let r=cell.r-1;r>=0;r--){const x=cellAt(tb,r,cell.c);if(x&&!isBlank(x.t)){top=x.t;break}}
+ const s=v=>v.replace(/\s+/g,' ').slice(0,30);return [left?'줄: '+s(left):'',top&&top!==left?'칸: '+s(top):''].filter(Boolean).join(' · ')||'(제목 없는 칸)'}
+function assignSlots(st,keep){let n=0;st.tables.forEach(tb=>{[...tb.cells].sort((a,b)=>a.r-b.r||a.c-b.c).forEach(c=>{if(!isBlank(c.t)){delete c.slot;c.own=false;return}c.ctx=ctxOf(tb,c);if(!keep){const lab=c.ctx.split(' · ')[0].replace(/^(줄|칸): /,'');c.own=META.test(lab.replace(/[\s:：]/g,''))}if(c.own){delete c.slot}else c.slot=++n})});st.n=n;return st}
+const structLines=st=>{const L=[];st.tables.forEach(tb=>tb.cells.filter(c=>c.slot).sort((a,b)=>a.slot-b.slot).forEach(c=>L.push(c.ctx)));return L.join('\n')};
+/* 표 그리기 */
+function gridHTML(st,vals,o){o=o||{};return st.tables.map((tb,ti)=>{const occ=[];let h='';for(let r=0;r<tb.nr;r++){h+='<tr>';for(let c=0;c<tb.nc;c++){if(occ[r+','+c])continue;const x=tb.cells.find(z=>z.r===r&&z.c===c);if(!x){h+='<td class="fe"></td>';continue}
+   for(let a=0;a<x.rs;a++)for(let b=0;b<x.cs;b++)occ[(r+a)+','+(c+b)]=1;const sp=(x.rs>1?` rowspan="${x.rs}"`:'')+(x.cs>1?` colspan="${x.cs}"`:'');
+   if(x.slot){const v=vals&&vals[x.slot];h+=`<td${sp} class="${v?'ff':'fs'}" data-ti="${ti}" data-i="${x.i}" title="${esc(x.ctx||'')}"><span class="sl">✏️${x.slot}</span>${v?'<div class="fv">'+esc(v)+'</div>':''}</td>`}
+   else if(x.own){h+=`<td${sp} class="fo" data-ti="${ti}" data-i="${x.i}" title="${esc(x.ctx||'')}">👤 직접</td>`}
+   else h+=`<td${sp} class="fl">${esc(x.t)}</td>`}h+='</tr>'}
+  return `<div class="tw"><table class="fgrid${o.click?' click':''}">${h}</table></div>`}).join('')}
+/* 프롬프트용 표 */
+function structPrompt(st){const L=['우리 기관 양식(표)이에요. 표 안의 [1], [2] … 가 채워야 할 빈칸이에요. 다른 칸의 글자는 바꾸지 마세요. (선생님이 직접) 칸은 비워 두세요.'];
+ st.tables.forEach((tb,ti)=>{if(st.tables.length>1)L.push('','(표 '+(ti+1)+')');const rows=[];for(let r=0;r<tb.nr;r++){const row=[];for(let c=0;c<tb.nc;c++){const x=cellAt(tb,r,c);let v='';if(x){if(x.r!==r||x.c!==c)v='〃';else if(x.slot)v='['+x.slot+']';else if(x.own)v='(선생님이 직접)';else v=x.t.replace(/\n/g,' / ')}row.push(v.replace(/\|/g,'/'))}rows.push('| '+row.join(' | ')+' |');if(r===0)rows.push('|'+row.map(()=>'---').join('|')+'|')}L.push(...rows)});
+ L.push('','빈칸 안내:');st.tables.forEach(tb=>tb.cells.filter(c=>c.slot).sort((a,b)=>a.slot-b.slot).forEach(c=>L.push('['+c.slot+'] '+c.ctx)));return L.join('\n')}
+function structFormat(st){return ['- 아래 형식으로만 답해 주세요. 빈칸 번호 줄 다음 줄부터 그 칸에 들어갈 내용을 쓰고, 다른 설명은 쓰지 마세요.','[1]','(1번 칸 내용)','[2]','(2번 칸 내용)','- [1]부터 ['+st.n+']까지 모든 번호에 답해 주세요. 메모에 없어 채울 수 없으면 [교사 확인 필요]라고 써요.','- 양식 칸은 좁으니 한 칸에 1~4문장으로 짧게 써 주세요.','- 맨 끝에 [확인] 줄을 쓰고, 그 아래에 교사가 꼭 확인할 점을 3가지 이하로 써 주세요.'].join('\n')}
+function parseAnswer(text){const out={},lines=String(text||'').replace(/\r/g,'').split('\n');let cur=null,buf=[];const push=()=>{if(cur!==null)out[cur]=buf.join('\n').trim();buf=[]};
+ lines.forEach(l=>{const m=l.match(/^\s*(?:\*\*)?\[(\d+|확인)\](?:\*\*)?\s*[:：]?\s*(.*)$/);if(m){push();cur=m[1];if(m[2])buf.push(m[2])}else if(cur!==null)buf.push(l)});push();return out}
+/* 원본 파일에 채워 넣기 */
+async function fillOffice(F,vals){const file=FORMFILE[F.fileKey];if(!file)throw new Error('nofile');const JSZip=await loadJSZip();const zip=await JSZip.loadAsync(await file.arrayBuffer());const P=new DOMParser(),S=new XMLSerializer();const st=F.struct;
+ const put=(cell,txt)=>txt&&txt.trim()?txt.trim():null;
+ if(st.kind==='docx'){const path='word/document.xml',src=await zip.file(path).async('string');const doc=P.parseFromString(src,'application/xml');
+  topTables(doc).forEach((tbl,ti)=>{const tb=st.tables[ti];if(!tb)return;let idx=0;kids(tbl,'tr').forEach(tr=>kids(tr,'tc').forEach(tc=>{const pr=kids(tc,'tcPr')[0];const vm=kids(pr,'vMerge')[0];if(vm&&(attr(vm,'val')||'continue')==='continue'){return}const cell=tb.cells[idx++];if(cell&&cell.slot){const v=put(cell,vals[cell.slot]);if(v)setDocxCell(doc,tc,v)}}))});
+  zip.file(path,xmlOut(src,S.serializeToString(doc)))}
+ else{const secs=[...new Set(st.tables.map(t=>t.src))];for(const s of secs){const src=await zip.file(s).async('string');const doc=P.parseFromString(src,'application/xml');
+   topTables(doc).forEach((tbl,ti)=>{const tb=st.tables.find(t=>t.src===s&&t.ti===ti);if(!tb)return;let idx=0;desc(tbl,'tc').filter(tc=>{let x=tc.parentNode;while(x&&lname(x)!=='tbl')x=x.parentNode;return x===tbl}).forEach(tc=>{const cell=tb.cells[idx++];if(cell&&cell.slot){const v=put(cell,vals[cell.slot]);if(v)setHwpxCell(doc,tc,v)}})});
+   zip.file(s,xmlOut(src,S.serializeToString(doc)))}
+  if(zip.file('mimetype'))zip.file('mimetype',await zip.file('mimetype').async('string'),{compression:'STORE'})}
+ const mime=st.kind==='docx'?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/hwp+zip';
+ return zip.generateAsync({type:'blob',compression:'DEFLATE',mimeType:mime})}
+function xmlOut(src,out){const m=src.match(/^\s*<\?xml[^>]*\?>/);return m&&!/^\s*<\?xml/.test(out)?m[0]+out:out}
+function setDocxCell(doc,tc,text){const ps=kids(tc,'p');const p0=ps[0];const W=tc.namespaceURI;if(!p0)return;const r0=desc(p0,'r')[0];const rPr=r0?kids(r0,'rPr')[0]:null;const pPr=kids(p0,'pPr')[0];
+ ps.slice(1).forEach(p=>tc.removeChild(p));[...p0.childNodes].forEach(n=>{if(n!==pPr)p0.removeChild(n)});
+ text.split('\n').forEach((line,i)=>{let p=p0;if(i>0){p=doc.createElementNS(W,'w:p');if(pPr)p.appendChild(pPr.cloneNode(true));tc.appendChild(p)}const r=doc.createElementNS(W,'w:r');if(rPr)r.appendChild(rPr.cloneNode(true));const t=doc.createElementNS(W,'w:t');t.setAttributeNS('http://www.w3.org/XML/1998/namespace','xml:space','preserve');t.textContent=line;r.appendChild(t);p.appendChild(r)})}
+function setHwpxCell(doc,tc,text){const sub=kids(tc,'subList')[0];if(!sub)return;const ps=kids(sub,'p');const p0=ps[0];if(!p0)return;const H=p0.namespaceURI,pre=p0.prefix?p0.prefix+':':'';const r0=kids(p0,'run')[0];const cp=attr(r0,'charPrIDRef')||'0';
+ ps.slice(1).forEach(p=>sub.removeChild(p));[...p0.childNodes].forEach(n=>p0.removeChild(n));
+ text.split('\n').forEach((line,i)=>{let p=p0;if(i>0){p=p0.cloneNode(false);sub.appendChild(p)}const r=doc.createElementNS(H,pre+'run');r.setAttribute('charPrIDRef',cp);const t=doc.createElementNS(H,pre+'t');t.textContent=line;r.appendChild(t);p.appendChild(r)})}
+/* 결과 붙여넣기 → 양식에 채우기 → 칸별 복사·파일 내려받기 */
+function resultPanel(k,F,box,text){const st=F.struct;box.innerHTML=`<div class="regbox"><div class="regh">📥 AI 답을 우리 양식에 채우기</div>
+ <div class="fld"><textarea class="ans" placeholder="AI가 [1], [2] … 형식으로 답한 내용을 그대로 붙여넣어요."></textarea></div><button class="btn fillbtn">양식에 채우기</button><div class="fres"></div></div>`;
+ const ta=box.querySelector('.ans'),res=box.querySelector('.fres');
+ const run=()=>{const a=parseAnswer(ta.value);const got=Object.keys(a).filter(x=>x!=='확인'&&+x>=1&&+x<=st.n&&a[x]).length;if(!got){res.innerHTML='<div class="pwarn">[1], [2] 같은 번호를 찾지 못했어요. AI 답을 그대로 붙여넣었는지 확인해 주세요.</div>';return}
+  const miss=[];for(let i=1;i<=st.n;i++)if(!a[i])miss.push(i);
+  res.innerHTML=`<div class="pvh" style="margin-top:10px">✅ ${got}칸을 채웠어요${miss.length?` · 빠진 칸: ${miss.join(', ')}`:''} <span class="hint">· 칸을 누르면 그 칸 내용이 복사돼요</span></div>`+gridHTML(st,a)+(a['확인']?`<div class="tip">🔎 교사 확인할 점<br>${esc(a['확인']).replace(/\n/g,'<br>')}</div>`:'');
+  res.querySelectorAll('td.ff').forEach(td=>td.onclick=()=>{const tb=st.tables[+td.dataset.ti];const c=tb.cells[+td.dataset.i];copyText(a[c.slot]||'')});
+  const bar=document.createElement('div');const all=document.createElement('button');all.className='btn gray';all.textContent='칸 순서대로 전체 복사';all.onclick=()=>{const L=[];st.tables.forEach(tb=>tb.cells.filter(c=>c.slot).sort((x,y)=>x.slot-y.slot).forEach(c=>L.push('['+c.ctx+']\n'+(a[c.slot]||''))));copyText(L.join('\n\n'))};bar.appendChild(all);
+  if((st.kind==='docx'||st.kind==='hwpx')&&FORMFILE[F.fileKey]){const dl=document.createElement('button');dl.className='btn';dl.textContent='📄 채운 양식 파일 내려받기 (.'+st.kind+')';dl.onclick=async()=>{dl.disabled=true;try{const blob=await fillOffice(F,a);const u=URL.createObjectURL(blob);const an=document.createElement('a');an.href=u;an.download=(F.fileName||'양식').replace(/\.(docx|hwpx)$/i,'')+'_작성.'+st.kind;document.body.appendChild(an);an.click();an.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('파일을 만들었어요. 내려받기 폴더를 확인해 주세요')}catch(e){toast('파일을 만들지 못했어요. 칸별 복사로 옮겨 주세요')}dl.disabled=false};bar.appendChild(dl)}
+  res.appendChild(bar)};
+ box.querySelector('.fillbtn').onclick=run;if(text){ta.value=text;run()}}
+function readPrompt(name,attached){return (attached?'첨부한 파일':'이 이미지')+'은 어린이집 「'+name+'」 빈 양식이에요. 이 양식의 표를 마크다운 표로 똑같이 옮겨 주세요.\n- 칸 제목·안내 글자는 그대로 쓰고, 내용을 적어야 하는 빈칸은 아무것도 쓰지 말고 비워 두세요.\n- 위아래나 옆으로 합쳐진 칸은 첫 자리에만 글자를 쓰고, 합쳐진 나머지 자리에는 〃 를 써 주세요.\n- 표가 여러 개면 표마다 빈 줄을 두고 따로 옮겨 주세요.\n- 표 말고 다른 설명은 쓰지 마세요.'}
+function formPreviewF(F){if(F&&F.struct)return '<div class="pvw"><div class="pvh">👀 인식한 양식 · ✏️번호 칸을 AI가 채워요 · 👤는 선생님이 직접</div>'+gridHTML(F.struct,null)+'</div>';return formPreview(F?F.text:'')}
+function setStruct(F,st,kind,name,fileKey){F.struct=assignSlots(Object.assign(st,{kind:kind||st.kind}));F.fileName=name||'';F.fileKey=fileKey||'';F.text=structLines(F.struct);F.mode='inst'}
 function instEditor(k,F,body,onChange){const D=DOCS[k];
  body.innerHTML=`<div class="regbox">
-  <div class="regh">방법 A · 양식 이미지·PDF 올리기 <span class="hint" style="margin:0">빈 양식만 (아이 이름·사진이 없는 것)</span></div>
-  <div class="regimg"><div class="thumb"></div><div class="regact"><label class="btn gray filebtn">🖼️ 이미지·PDF 고르기<input type="file" accept="image/*,application/pdf" hidden></label><button class="btn gray delimg hide">사진 지우기</button><button class="btn dark aiRead hide">✨ AI로 칸 이름 읽기</button><div class="rmsg hint"></div></div></div>
+  <div class="regh">방법 A · 양식 파일 올리기 ⭐ <span class="hint" style="margin:0">빈 양식만 (아이 이름·사진이 없는 것)</span></div>
+  <div class="ftypes"><span>📘 한글(.hwpx)·워드(.docx) → <b>칸을 바로 인식</b>하고, 채운 파일도 내려받아요</span><span>🖼️ 이미지·PDF → AI가 표로 옮겨 줘요</span><span>📕 한글(.hwp) → 한글에서 <b>다른 이름으로 저장 → HWPX</b>로 바꿔 올려요</span></div>
+  <div class="regimg"><div class="thumb"></div><div class="regact"><label class="btn gray filebtn">📂 양식 파일 고르기<input type="file" accept=".hwpx,.docx,.hwp,image/*,application/pdf" hidden></label><button class="btn gray delimg hide">양식 지우기</button><button class="btn dark aiRead hide">✨ AI로 표 읽기</button><div class="rmsg hint"></div></div></div>
   <div class="cpRead"></div></div>
- <div class="regbox"><div class="regh">방법 B · 칸 이름 직접 붙여넣기 <span class="hint" style="margin:0">방법 A로 읽은 결과도 여기에 들어와요</span></div>
-  <div class="fld" style="margin:6px 0 0"><textarea placeholder="예:\n${esc(D.form.slice(0,3).map(x=>x.replace(/^[①-⑨]\s*/,'').split(/[:(]/)[0].trim()).join('\n'))}"></textarea><div class="hint">한 줄에 칸 이름 하나 · 바로 저장돼요 · 고쳐도 돼요</div></div></div>
+ <div class="regbox bbox"><div class="regh">방법 B · 칸 이름 직접 붙여넣기 <span class="hint" style="margin:0">파일이 없을 때</span></div>
+  <div class="fld" style="margin:6px 0 0"><textarea placeholder="예:\n${esc(D.form.slice(0,3).map(x=>x.replace(/^[①-⑨]\s*/,'').split(/[:(]/)[0].trim()).join('\n'))}"></textarea><div class="hint">한 줄에 칸 이름 하나 · 바로 저장돼요</div></div></div>
  <div class="pvslot"></div><button class="btn trybtn">🔎 이 양식으로 시험 작성</button><div class="tryout"></div>`;
- const q=s=>body.querySelector(s);const t=q('textarea'),th=q('.thumb'),msg=q('.rmsg'),del=q('.delimg'),ai=q('.aiRead'),cpR=q('.cpRead'),pv=q('.pvslot');
- const upd=()=>{pv.innerHTML=formPreview(F.text);onChange()};
- function drawImg(){const b=FORMIMG[k];if(b){const u=URL.createObjectURL(b);th.innerHTML=`<img src="${u}" alt="등록한 양식">`;del.classList.remove('hide');
-   if(SAMPLE&&SAMPLE_IMG){ai.classList.remove('hide');cpR.innerHTML=''}else{ai.classList.add('hide');cpR.innerHTML='';const box=document.createElement('div');box.innerHTML='<div class="hint" style="margin:8px 0 0">아래 프롬프트를 복사해 AI 창에 <b>양식 파일과 함께</b> 보내고, 받은 칸 이름을 방법 B 칸에 붙여넣어요.</div>';box.appendChild(pbox('칸 이름 읽기 프롬프트',readPrompt(D.name,true)));box.insertAdjacentHTML('beforeend',AI_BTNS);cpR.appendChild(box)}}
-  else{th.innerHTML='<span>양식 이미지가<br>여기에 보여요</span>';del.classList.add('hide');ai.classList.add('hide');cpR.innerHTML=''}onChange()}
+ const q=s=>body.querySelector(s);const t=q('textarea'),th=q('.thumb'),msg=q('.rmsg'),del=q('.delimg'),ai=q('.aiRead'),cpR=q('.cpRead'),pv=q('.pvslot'),bb=q('.bbox');
+ function upd(){if(F.struct){pv.innerHTML='<div class="pvw"><div class="pvh">👀 인식한 양식 · ✏️번호 칸을 AI가 채워요 · 👤 칸은 선생님이 직접 써요 <span class="hint">(빈칸을 누르면 ✏️↔👤 바뀌어요)</span></div>'+gridHTML(F.struct,null,{click:1})+`<div class="hint">표 ${F.struct.tables.length}개 · AI가 채울 빈칸 ${F.struct.n}개${F.fileName?' · '+esc(F.fileName):''}</div></div>`;
+   pv.querySelectorAll('td.fs,td.fo').forEach(td=>td.onclick=()=>{const c=F.struct.tables[+td.dataset.ti].cells[+td.dataset.i];c.own=!c.own;assignSlots(F.struct,true);F.text=structLines(F.struct);save();upd()});
+   bb.style.display='none'}else{pv.innerHTML=formPreview(F.text);bb.style.display=''}onChange()}
+ function drawSide(){const b=FORMIMG[k];th.innerHTML=b?`<img src="${URL.createObjectURL(b)}" alt="등록한 양식">`:(F.struct?`<span>📘<br>${esc(F.fileName||'양식 파일')}</span>`:'<span>양식 파일을<br>골라 주세요</span>');
+  del.classList.toggle('hide',!(b||F.struct));cpR.innerHTML='';ai.classList.add('hide');
+  if(b&&!F.struct){if(SAMPLE&&SAMPLE_IMG){ai.classList.remove('hide')}else{const box=document.createElement('div');box.innerHTML='<div class="hint" style="margin:8px 0 0"><b>① </b>아래 프롬프트를 복사해 AI 창에 <b>양식 파일과 함께</b> 보내요. <b>② </b>AI가 옮겨 준 표를 아래 칸에 붙여넣고 [표로 만들기]를 눌러요.</div>';box.appendChild(pbox('양식 표 읽기 프롬프트',readPrompt(D.name,true)));box.insertAdjacentHTML('beforeend',AI_BTNS+'<div class="fld"><textarea class="mdin" placeholder="AI가 옮겨 준 표( | 칸 | 칸 | 모양)를 그대로 붙여넣어요."></textarea></div><button class="btn mdbtn">표로 만들기</button>');cpR.appendChild(box);
+    box.querySelector('.mdbtn').onclick=()=>{const tb=parseMdTables(box.querySelector('.mdin').value);if(!tb.length){toast('표를 찾지 못했어요. | 로 나뉜 표를 그대로 붙여넣어 주세요');return}setStruct(F,{tables:tb},'md','','');save();msg.textContent='표를 만들었어요. 빈칸 '+F.struct.n+'개를 찾았어요.';drawSide();upd()}}}}
  q('input[type=file]').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;msg.textContent='불러오는 중이에요…';
-  try{let blob,extra='';if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const r=await pdfFileToBlob(f);blob=r.blob;if(r.pages>1)extra=' (PDF는 첫 쪽만 보여요)'}
-   else if(/^image\//.test(f.type)){blob=await imageFileToBlob(f)}else{msg.textContent='이미지나 PDF만 올릴 수 있어요. 한글(.hwp)은 PDF로 저장해서 올려 주세요.';return}
-   FORMIMG[k]=blob;await IDB.set(k,blob);msg.textContent='양식을 올렸어요'+extra+'. 이제 칸 이름을 읽어요.';drawImg()}
-  catch(err){msg.textContent='파일을 불러오지 못했어요. 화면을 캡처한 이미지로 올리거나, 칸 이름을 직접 붙여넣어 주세요.'}};
- del.onclick=async()=>{delete FORMIMG[k];await IDB.del(k);msg.textContent='';drawImg()};
- ai.onclick=async()=>{if(ai.disabled||!SAMPLE)return;ai.disabled=true;msg.textContent='AI가 칸 이름을 읽는 중이에요…';
-  try{const r=await SAMPLE(readPrompt(D.name,false),{cache:false,images:[FORMIMG[k]]});const lines=(r.text||'').split('\n').map(x=>x.replace(/^\s*([-*•·]|\d+[.)])\s*/,'').trim()).filter(Boolean);F.text=lines.join('\n');t.value=F.text;save();upd();msg.textContent='칸 '+lines.length+'개를 읽었어요. 방법 B 칸에서 확인하고 고쳐 주세요.'}
-  catch(e){msg.textContent=e&&e.code==='rate_limited'?'사용량이 많아요. 잠시 뒤 다시 눌러 주세요.':'읽지 못했어요. 칸 이름을 직접 붙여넣어 주세요.';if(e&&e.code==='not_granted')ai.remove()}
+  try{if(/\.hwp$/i.test(f.name)){msg.innerHTML='한글(.hwp) 파일은 바로 읽을 수 없어요. 한글에서 <b>파일 → 다른 이름으로 저장</b> → 파일 형식을 <b>HWPX</b>로 골라 저장한 뒤 올려 주세요. (어려우면 PDF로 저장해도 돼요)';return}
+   if(/\.(hwpx|docx)$/i.test(f.name)){const st=await parseOffice(f);if(!st.tables.length){msg.textContent='파일에서 표를 찾지 못했어요. 칸 이름을 방법 B로 붙여넣어 주세요.';return}
+    const fk='file:'+k;FORMFILE[fk]=f;await IDB.set(fk,f);delete FORMIMG[k];await IDB.del(k);setStruct(F,st,st.kind,f.name,fk);save();msg.textContent='표 '+st.tables.length+'개, AI가 채울 빈칸 '+F.struct.n+'개를 찾았어요. 아래 미리보기를 확인해 주세요.';drawSide();upd();return}
+   let blob,extra='';if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){const r=await pdfFileToBlob(f);blob=r.blob;if(r.pages>1)extra=' (PDF는 첫 쪽만 보여요)'}
+   else if(/^image\//.test(f.type)){blob=await imageFileToBlob(f)}else{msg.textContent='한글(.hwpx)·워드(.docx)·이미지·PDF만 올릴 수 있어요.';return}
+   delete F.struct;F.text='';FORMIMG[k]=blob;await IDB.set(k,blob);msg.textContent='양식을 올렸어요'+extra+'. 이제 AI로 표를 읽어요.';drawSide();upd()}
+  catch(err){msg.textContent='파일을 읽지 못했어요. PDF나 화면 캡처 이미지로 올리거나, 칸 이름을 방법 B로 붙여넣어 주세요.'}};
+ del.onclick=async()=>{delete FORMIMG[k];await IDB.del(k);if(F.fileKey){delete FORMFILE[F.fileKey];await IDB.del(F.fileKey)}delete F.struct;F.fileKey='';F.fileName='';F.text='';t.value='';save();msg.textContent='양식을 지웠어요.';drawSide();upd()};
+ ai.onclick=async()=>{if(ai.disabled||!SAMPLE)return;ai.disabled=true;msg.textContent='AI가 양식 표를 읽는 중이에요… (30초쯤 걸려요)';
+  try{const r=await SAMPLE(readPrompt(D.name,false),{cache:false,images:[FORMIMG[k]]});const tb=parseMdTables(r.text);if(!tb.length)throw new Error('notable');setStruct(F,{tables:tb},'md','','');save();msg.textContent='표를 읽었어요. 빈칸 '+F.struct.n+'개를 찾았어요. 미리보기에서 확인해 주세요.';drawSide();upd()}
+  catch(e){msg.textContent=e&&e.code==='rate_limited'?'사용량이 많아요. 잠시 뒤 다시 눌러 주세요.':'표를 읽지 못했어요. 칸 이름을 방법 B로 붙여넣어 주세요.';if(e&&e.code==='not_granted')ai.remove()}
   ai.disabled=false};
- t.value=F.text||'';t.oninput=()=>{F.text=t.value;save();upd()};
+ t.value=F.struct?'':(F.text||'');t.oninput=()=>{F.text=t.value;save();upd()};
  q('.trybtn').onclick=()=>tryForm(k,F,q('.tryout'));
- imgReady.then(()=>{drawImg();upd()})}
+ imgReady.then(()=>{drawSide();upd()})}
 function formLines(t){return (t||'').split('\n').map(x=>x.replace(/\t+/g,' / ').trim()).filter(Boolean)}
-function formPreview(t){const L=formLines(t);if(!L.length)return '<div class="hint">칸 이름을 붙여넣으면 여기에 양식 미리보기가 나와요.</div>';
+function formPreview(t){const L=formLines(t);if(!L.length)return '<div class="hint">양식 파일을 올리거나 칸 이름을 붙여넣으면 여기에 양식 미리보기가 나와요.</div>';
  return '<div class="pvw"><div class="pvh">👀 양식 미리보기 · AI가 이 순서대로 채워요</div><div class="tw"><table><tr><th style="width:38%">칸 이름</th><th>들어갈 내용</th></tr>'+L.map(x=>`<tr><td><b>${esc(x)}</b></td><td style="color:var(--sub)">교사 메모를 바탕으로 AI가 채워요</td></tr>`).join('')+'</table></div></div>'}
-function tryForm(k,F,out){const D=DOCS[k];if(!formLines(F.text).length){toast('칸 이름을 먼저 붙여넣어 주세요');return}
- const ex=D.ex[0],o={imgSaved:!!FORMIMG[k],age:state.cfg.age,mode:'inst',formText:F.text,style:state.style[k]!==undefined?state.style[k]:D.style};
- out.innerHTML=`<div class="tip">「${esc(ex[0])}」 예시 메모로 시험해요. 결과가 <b>우리 양식 칸 순서</b>대로 나오는지 확인해 보세요.</div>`;
- out.appendChild(pbox('시험 작성 프롬프트 · 복사해서 AI에 붙여넣어요',buildPrompt(k,ex[1],Object.assign({},o,{inApp:false}))));
- out.insertAdjacentHTML('beforeend',AI_BTNS);
- if(SAMPLE){const b=document.createElement('button');b.className='btn dark';b.textContent='✨ 여기서 바로 시험 작성';out.appendChild(b);const r=document.createElement('div');out.appendChild(r);
-  b.onclick=async()=>{if(b.disabled)return;b.disabled=true;r.innerHTML='<div class="result"><span class="pl">시험 작성 결과</span><button class="cp">복사</button><div class="rt">작성하는 중이에요… (30초~1분)</div></div>';const rt=r.querySelector('.rt');r.querySelector('.cp').onclick=()=>copyText(rt.textContent);
-   try{const so={cache:false,onText:({text})=>{rt.textContent=text}};if(FORMIMG[k]&&SAMPLE_IMG)so.images=[FORMIMG[k]];const res=await SAMPLE(buildPrompt(k,ex[1],Object.assign({},o,{inApp:true,hasImg:!!(FORMIMG[k]&&SAMPLE_IMG)})),so);rt.textContent=res.text}catch(e){rt.textContent=e&&e.code==='rate_limited'?'지금 사용량이 많아요. 잠시 뒤 다시 눌러 주세요.':'바로 작성을 쓸 수 없어요. 위 프롬프트를 복사해서 AI에 붙여넣어 주세요.';if(e&&e.code==='not_granted')b.remove()}
+/* 시험 작성 · 문서 작성 공통: 결과를 양식에 채워 보여 주기 */
+function showOutput(k,F,out,prompt,inAppPrompt,images,label){out.innerHTML='';out.appendChild(pbox(label||'완성된 프롬프트 · 복사해서 AI에 붙여넣어요',prompt));out.insertAdjacentHTML('beforeend',AI_BTNS);
+ const rp=document.createElement('div');if(F&&F.struct&&F.mode==='inst'){out.insertAdjacentHTML('beforeend','<div class="tip">💡 AI가 [1], [2] … 번호로 답하면, 그 답을 아래 칸에 붙여넣어요. 우리 양식 칸에 맞게 채워 보여 드려요.</div>');out.appendChild(rp);resultPanel(k,F,rp)}
+ if(SAMPLE){const b=document.createElement('button');b.className='btn dark';b.textContent='✨ 여기서 바로 작성';out.appendChild(b);const r=document.createElement('div');out.appendChild(r);
+  b.onclick=async()=>{if(b.disabled)return;b.disabled=true;r.innerHTML='<div class="result"><span class="pl">AI 초안 · 꼭 읽고 고쳐 주세요</span><button class="cp">복사</button><div class="rt">작성하는 중이에요… (30초~1분)</div></div>';const rt=r.querySelector('.rt');r.querySelector('.cp').onclick=()=>copyText(rt.textContent);
+   try{const so={cache:false,onText:({text})=>{rt.textContent=text}};if(images&&images.length&&SAMPLE_IMG)so.images=images;const res=await SAMPLE(inAppPrompt,so);rt.textContent=res.text;if(F&&F.struct&&F.mode==='inst'){resultPanel(k,F,rp,res.text);rp.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+   catch(e){rt.textContent=e&&e.code==='rate_limited'?'지금 사용량이 많아요. 잠시 뒤 다시 눌러 주세요.':'바로 작성을 쓸 수 없어요. 위 프롬프트를 복사해서 AI에 붙여넣어 주세요.';if(e&&e.code==='not_granted')b.remove()}
    b.disabled=false}}
  out.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function tryForm(k,F,out){const D=DOCS[k];if(!F.struct&&!formLines(F.text).length){toast('양식 파일을 올리거나 칸 이름을 먼저 붙여넣어 주세요');return}
+ const ex=D.ex[0],o={imgSaved:!!FORMIMG[k],age:state.cfg.age,mode:'inst',formText:F.text,struct:F.struct,style:state.style[k]!==undefined?state.style[k]:D.style};
+ const img=FORMIMG[k]&&!F.struct?[FORMIMG[k]]:null;
+ showOutput(k,F,out,buildPrompt(k,ex[1],Object.assign({},o,{inApp:false})),buildPrompt(k,ex[1],Object.assign({},o,{inApp:true,hasImg:!!(img&&SAMPLE_IMG)})),img,'시험 작성 프롬프트 (「'+ex[0]+'」 예시 메모) · 복사해서 AI에 붙여넣어요')}
 function settingsCard(){const c=card('');c.classList.add('gen');const s=state.cfg;
  c.innerHTML=`<span class="lbl pr">🏫 우리 반 정보</span>
  <div class="gsec"><div class="gh"><span class="n">1</span>연령 (혼합반도 골라요)</div><div class="chips" id="sAge"></div></div>
